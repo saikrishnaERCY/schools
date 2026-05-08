@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "School Management API",
+    "description": "Postman collection for School Management APIs - Add School and List Schools sorted by proximity.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        },
+        "description": "Check if the API server is running."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"status\": \"success\",\n  \"message\": \"School Management API is running!\",\n  \"endpoints\": {\n    \"addSchool\": \"POST /addSchool\",\n    \"listSchools\": \"GET /listSchools?latitude=<lat>&longitude=<lng>\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Add School",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Delhi Public School\",\n  \"address\": \"Sector 24, Mathura Road, New Delhi\",\n  \"latitude\": 28.5355,\n  \"longitude\": 77.3910\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/addSchool",
+          "host": ["{{base_url}}"],
+          "path": ["addSchool"]
+        },
+        "description": "Add a new school to the database. Requires name, address, latitude, and longitude in the request body."
+      },
+      "response": [
+        {
+          "name": "Success - School Added",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"status\": \"success\",\n  \"message\": \"School added successfully!\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Delhi Public School\",\n    \"address\": \"Sector 24, Mathura Road, New Delhi\",\n    \"latitude\": 28.5355,\n    \"longitude\": 77.391\n  }\n}"
+        },
+        {
+          "name": "Error - Validation Failed",
+          "status": "Bad Request",
+          "code": 400,
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    \"name is required and must be a non-empty string.\",\n    \"latitude must be a valid number between -90 and 90.\"\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Add School - Ryan International",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ryan International School\",\n  \"address\": \"Sector 40, Gurugram, Haryana\",\n  \"latitude\": 28.4595,\n  \"longitude\": 77.0266\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/addSchool",
+          "host": ["{{base_url}}"],
+          "path": ["addSchool"]
+        },
+        "description": "Add another school for testing proximity sorting."
+      },
+      "response": []
+    },
+    {
+      "name": "Add School - St. Mary's",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"St. Mary's School\",\n  \"address\": \"Safdarjung Enclave, New Delhi\",\n  \"latitude\": 28.5575,\n  \"longitude\": 77.1855\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/addSchool",
+          "host": ["{{base_url}}"],
+          "path": ["addSchool"]
+        },
+        "description": "Add another school for testing."
+      },
+      "response": []
+    },
+    {
+      "name": "List Schools (Sorted by Proximity)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/listSchools?latitude=28.6139&longitude=77.2090",
+          "host": ["{{base_url}}"],
+          "path": ["listSchools"],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "28.6139",
+              "description": "User's latitude (e.g., New Delhi: 28.6139)"
+            },
+            {
+              "key": "longitude",
+              "value": "77.2090",
+              "description": "User's longitude (e.g., New Delhi: 77.2090)"
+            }
+          ]
+        },
+        "description": "Fetch all schools from the database, sorted by proximity to the user's specified latitude and longitude."
+      },
+      "response": [
+        {
+          "name": "Success - Schools Listed",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"status\": \"success\",\n  \"message\": \"Found 3 school(s).\",\n  \"userLocation\": {\n    \"latitude\": 28.6139,\n    \"longitude\": 77.209\n  },\n  \"data\": [\n    {\n      \"id\": 3,\n      \"name\": \"St. Mary's School\",\n      \"address\": \"Safdarjung Enclave, New Delhi\",\n      \"latitude\": 28.5575,\n      \"longitude\": 77.1855,\n      \"distance\": 6.56\n    },\n    {\n      \"id\": 1,\n      \"name\": \"Delhi Public School\",\n      \"address\": \"Sector 24, Mathura Road, New Delhi\",\n      \"latitude\": 28.5355,\n      \"longitude\": 77.391,\n      \"distance\": 20.35\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Ryan International School\",\n      \"address\": \"Sector 40, Gurugram, Haryana\",\n      \"latitude\": 28.4595,\n      \"longitude\": 77.0266,\n      \"distance\": 24.12\n    }\n  ]\n}"
+        },
+        {
+          "name": "Error - Missing Parameters",
+          "status": "Bad Request",
+          "code": 400,
+          "body": "{\n  \"status\": \"error\",\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    \"latitude query parameter is required.\",\n    \"longitude query parameter is required.\"\n  ]\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
